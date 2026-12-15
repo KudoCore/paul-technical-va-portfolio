@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1625">
+<meta name="description" content="Paul Benedict Lovindino — Technical Virtual Assistant for IT support, systems administration and technical operations.">
+<title>Paul Benedict Lovindino — Technical VA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;450;500;550;600;650;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0b1625;--surface:#13243a;--surface-2:#172b43;--surface-3:#1b324c;
+ --line:rgba(190,210,232,.09);--line-strong:rgba(190,210,232,.14);
+ --text:#edf3f8;--muted:#aab9c9;--quiet:#8294a8;--accent:#55bfd0;
+ --accent-soft:rgba(85,191,208,.12);--good:#8cc9a9;--radius:14px;
+ --max:1160px;--ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans",Arial,sans-serif;font-size:16px;line-height:1.65}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+.site-header{position:sticky;top:0;z-index:30;background:rgba(11,22,37,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav-row{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-size:16px;font-weight:600;letter-spacing:-.02em}
+.brand span{color:var(--accent);font-weight:500}
+.nav-links{display:flex;align-items:center;gap:28px;color:var(--muted);font-size:14px}
+.nav-links a{transition:color 160ms var(--ease)}
+.nav-links a:hover,.nav-links a[aria-current="location"]{color:var(--text)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;border-radius:9px;border:1px solid transparent;background:var(--accent);color:#08202a;font-size:14px;font-weight:600;cursor:pointer;transition:background 160ms var(--ease),transform 160ms var(--ease),border-color 160ms var(--ease)}
+.btn:hover{background:#70cedb;transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.quiet{background:transparent;color:var(--text);border-color:var(--line-strong)}
+.btn.quiet:hover{background:var(--surface);border-color:rgba(85,191,208,.35)}
+.menu-toggle{display:none;background:transparent;color:var(--text);border:1px solid var(--line-strong);border-radius:9px;padding:9px 12px}
+.hero{padding:96px 0 80px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.03fr .97fr;gap:56px;align-items:center}
+.hero-copy{max-width:620px}
+.eyebrow{font-size:14px;color:var(--accent);margin:0 0 20px}
+h1{font-size:clamp(42px,5.4vw,68px);line-height:1.08;letter-spacing:-.045em;font-weight:450;margin:0 0 24px;max-width:700px}
+h1 strong{font-weight:500}
+.hero-lede{font-size:18px;line-height:1.6;color:var(--muted);max-width:590px;margin:0 0 30px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{margin-top:22px;color:var(--quiet);font-size:13px}
+.dashboard{background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;padding:20px;box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.dash-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.dash-title{font-weight:550;font-size:14px}
+.demo-label{font-size:11px;color:var(--muted);border:1px solid var(--line-strong);border-radius:5px;padding:3px 7px}
+.dash-tabs{display:flex;gap:6px;margin:16px 0}
+.dash-tab{border:1px solid transparent;border-radius:7px;padding:7px 11px;background:transparent;color:var(--muted);font-size:12px;cursor:pointer}
+.dash-tab[aria-selected="true"]{background:var(--accent-soft);border-color:rgba(85,191,208,.25);color:var(--text)}
+.dash-content{min-height:228px}
+.dash-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.dash-metric{padding:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px}
+.dash-metric strong{display:block;font-size:21px;font-weight:500;line-height:1.3}
+.dash-metric span{font-size:11px;color:var(--muted)}
+.dash-row{display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:12px}
+.dash-row:last-child{border:0}
+.dash-row span:last-child{color:var(--muted)}
+.status{display:inline-flex;align-items:center;gap:6px;color:var(--good)!important}
+.status:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--good)}
+.dash-foot{font-size:10px;color:var(--quiet);margin-top:10px}
+section{padding:96px 0}
+.section-head{display:grid;grid-template-columns:1fr .8fr;gap:32px;align-items:end;margin-bottom:32px}
+.section-index{color:var(--accent);font-size:13px;margin-bottom:9px}
+h2{font-size:clamp(30px,4vw,43px);font-weight:450;letter-spacing:-.035em;line-height:1.16;margin:0}
+.section-intro{margin:0;color:var(--muted);font-size:15px;max-width:500px}
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.panel p{margin:0 0 15px;color:var(--muted)}
+.panel p:last-child{margin:0}
+.principle{font-size:22px;line-height:1.4;font-weight:450;max-width:380px;margin-bottom:22px}
+.principle span{color:var(--accent)}
+.focus-list{display:grid;gap:12px}
+.focus-item{display:flex;justify-content:space-between;gap:16px;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+.focus-item span{color:var(--muted)}
+.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.service{padding:23px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.service h3{font-size:18px;font-weight:500;line-height:1.3;margin:0 0 10px}
+.service p{font-size:13px;color:var(--muted);margin:0 0 14px}
+.service ul{list-style:none;padding:0;margin:0;color:var(--muted);font-size:13px}
+.service li{padding:5px 0;border-top:1px solid var(--line)}
+.experience-list{display:grid;gap:12px}
+.role{display:grid;grid-template-columns:190px 1fr;gap:28px;padding:25px 27px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.role-date{font-size:13px;color:var(--accent)}
+.role-org{font-size:13px;color:var(--muted);margin-top:5px}
+.role h3{font-size:19px;font-weight:500;margin:0 0 5px}
+.role-sub{font-size:13px;color:var(--quiet)}
+.role ul{margin:13px 0 0;padding-left:18px;color:var(--muted);font-size:13px}
+.role li{margin:5px 0}
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.skill-group{padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.skill-group h3{font-size:16px;font-weight:500;margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:12px;color:#c8d5e2;background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:5px 8px}
+.credential-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.credential{display:flex;gap:12px;align-items:flex-start;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.credential-mark{color:var(--accent);font-size:17px;line-height:1.3}
+.credential strong{display:block;font-weight:500;font-size:14px}
+.credential span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.note{margin-top:16px;padding:13px 15px;background:var(--surface);border-left:2px solid var(--accent);color:var(--muted);font-size:12px}
+.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:23px}
+.project h3{font-size:18px;font-weight:500;margin:0 0 9px}
+.project p{font-size:13px;color:var(--muted);margin:0}
+.project details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.project summary{font-size:12px;color:var(--accent);cursor:pointer}
+.project details p{padding-top:10px}
+.contact-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:40px;background:var(--surface);border:1px solid var(--line-strong);border-radius:16px}
+.contact-panel h2{max-width:580px}
+.contact-panel p{color:var(--muted);max-width:560px}
+.contact-details{display:grid;gap:10px}
+.contact-item{padding:13px 15px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px}
+.contact-item small{display:block;color:var(--quiet);font-size:11px;margin-bottom:3px}
+.contact-item strong{font-size:14px;font-weight:500;overflow-wrap:anywhere}
+.copy-btn{margin-top:8px;padding:6px 10px;border:1px solid var(--line-strong);border-radius:7px;background:transparent;color:var(--muted);font-size:12px;cursor:pointer}
+.copy-btn:hover{color:var(--text);border-color:rgba(85,191,208,.4)}
+footer{padding:28px 0 36px;color:var(--quiet);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:940px){.hero-grid{grid-template-columns:1fr;gap:38px}.dashboard{max-width:700px}.service-grid{grid-template-columns:repeat(2,1fr)}.skill-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+ .wrap{width:min(100% - 32px,var(--max))}.nav-row{height:68px}.menu-toggle{display:inline-flex}
+ .nav-links{display:none;position:absolute;left:0;right:0;top:68px;padding:12px 16px 18px;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}
+ .nav-links.open{display:flex}.nav-links a{padding:11px 8px}
+ .nav-actions .btn{display:none}.hero{padding:72px 0 64px}
+ section{padding:80px 0}.section-head{grid-template-columns:1fr;gap:14px}
+ .about-grid,.contact-panel{grid-template-columns:1fr}.role{grid-template-columns:1fr;gap:10px}
+ .credential-grid,.project-grid,.service-grid,.skill-grid{grid-template-columns:1fr}
+ .contact-panel{padding:25px}.dash-summary{grid-template-columns:repeat(3,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+ <div class="wrap nav-row">
+  <a class="brand" href="#home">Paul <span>Lovindino</span></a>
+  <nav class="nav-links" id="site-nav" aria-label="Main navigation">
+   <a href="#about">About</a><a href="#services">Services</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+   <a class="btn" href="mailto:plovindino1@gmail.com?subject=Technical%20VA%20Inquiry">Contact me</a>
+   <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">Menu</button>
+  </div>
+ </div>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="wrap hero-grid">
+  <div class="hero-copy">
+   <p class="eyebrow">Technical Virtual Assistant · Philippines</p>
+   <h1>Technical support and IT operations for <strong>growing businesses.</strong></h1>
+   <p class="hero-lede">I help teams troubleshoot technical issues, maintain systems, document incidents, and keep everyday IT operations organized.</p>
+   <div class="hero-actions">
+    <a class="btn" href="mailto:plovindino1@gmail.com?subject=Technical%20VA%20Inquiry">Discuss your requirements</a>
+    <a class="btn quiet" href="#experience">View experience</a>
+   </div>
+   <p class="hero-note">Based in the Philippines · Available for remote work</p>
+  </div>
+  <div class="dashboard" aria-label="Interactive sample IT operations dashboard">
+   <div class="dash-top"><div class="dash-title">Technical operations overview</div><span class="demo-label">Sample interface</span></div>
+   <div class="dash-tabs" role="tablist" aria-label="Dashboard views">
+    <button class="dash-tab" role="tab" aria-selected="true" data-view="overview">Overview</button>
+    <button class="dash-tab" role="tab" aria-selected="false" data-view="incidents">Incidents</button>
+    <button class="dash-tab" role="tab" aria-selected="false" data-view="systems">Systems</button>
+   </div>
+   <div class="dash-content" id="dash-content" aria-live="polite">
+    <div class="dash-summary"><div class="dash-metric"><strong>08</strong><span>Open tickets</span></div><div class="dash-metric"><strong>02</strong><span>Awaiting review</span></div><div class="dash-metric"><strong>04</strong><span>Systems monitored</span></div></div>
+    <div class="dash-row"><span>Access request · INC-1048</span><span>Assigned</span></div>
+    <div class="dash-row"><span>Application alert · INC-1047</span><span>Under review</span></div>
+    <div class="dash-row"><span>Database backup check</span><span class="status">Completed</span></div>
+   </div>
+   <div class="dash-foot">Illustrative sample data for portfolio demonstration; not a live monitoring system.</div>
+  </div>
+ </div>
+</section>
+
+<section id="about"><div class="wrap">
+ <div class="section-head"><div><div class="section-index">01 / About</div><h2>An IT professional who understands operations.</h2></div><p class="section-intro">I combine technical knowledge with documentation, communication, and a structured approach to problem-solving.</p></div>
+ <div class="about-grid">
+  <div class="panel">
+   <p>I'm Paul Benedict Lovindino, an IT professional based in the Philippines with experience in technical operations, production support, infrastructure administration, application maintenance, and incident management.</p>
+   <p>My background includes supporting enterprise banking and financial technology applications, maintaining server environments, working with databases, and providing technical consulting and troubleshooting.</p>
+   <p>I'm comfortable learning new platforms, following established workflows, documenting processes, and coordinating with technical teams. I aim to understand the issue, communicate clearly, and help move work toward a practical resolution.</p>
+  </div>
+  <div class="panel">
+   <div class="principle">Make technology easier to manage and technical work <span>easier to follow.</span></div>
+   <div class="focus-list"><div class="focus-item"><strong>Enterprise support</strong><span>Application operations</span></div><div class="focus-item"><strong>Infrastructure</strong><span>Servers and systems</span></div><div class="focus-item"><strong>Client support</strong><span>Communication and follow-through</span></div><div class="focus-item"><strong>Documentation</strong><span>Clear, repeatable processes</span></div></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+ <div class="section-head"><div><div class="section-index">02 / Services</div><h2>Technical support I can provide.</h2></div><p class="section-intro">Support for founders, growing businesses, SaaS teams, and technology service providers.</p></div>
+ <div class="service-grid">
+  <article class="service"><h3>IT support and helpdesk</h3><p>Help organize and resolve day-to-day technical issues through clear support workflows.</p><ul><li>Technical troubleshooting</li><li>Incident documentation</li><li>Ticket handling and escalation</li><li>Application support</li></ul></article>
+  <article class="service"><h3>Systems and infrastructure</h3><p>Assist with server environments, maintenance activities, and systems administration tasks.</p><ul><li>Windows Server administration</li><li>Linux fundamentals</li><li>Server monitoring</li><li>Access and permissions</li></ul></article>
+  <article class="service"><h3>Database and development</h3><p>Support backend tasks, database work, and technical implementation.</p><ul><li>MySQL, MariaDB and SQL</li><li>PHP and Lua</li><li>Git and GitHub</li><li>API integration support</li></ul></article>
+  <article class="service"><h3>Technical operations</h3><p>Keep technical information, processes, and assigned work organized.</p><ul><li>Technical documentation</li><li>Operational reporting</li><li>QA and basic testing</li><li>Workflow support</li></ul></article>
+ </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+ <div class="section-head"><div><div class="section-index">03 / Experience</div><h2>Professional experience.</h2></div><p class="section-intro">Experience across enterprise application support, infrastructure, server operations, and internal IT.</p></div>
+ <div class="experience-list">
+  <article class="role"><div><div class="role-date">July 2026 – Present</div><div class="role-org">CGI Philippines Inc.</div></div><div><h3>Junior Consultant</h3><div class="role-sub">Enterprise banking and financial technology · Wealth and Treasury domain</div><ul><li>Support enterprise banking and financial technology applications, helping maintain system reliability and operational continuity.</li><li>Participate in incident management and production support, including investigation, documentation, escalation, and resolution support.</li><li>Perform technical troubleshooting and collaborate with cross-functional teams on production issues and system enhancements.</li><li>Support operational risk reduction through process improvements, system maintenance, and established procedures.</li></ul></div></article>
+  <article class="role"><div><div class="role-date">March 2020 – Present</div><div class="role-org">CFX.Re</div></div><div><h3>Technical Lead — Server Infrastructure & Security</h3><div class="role-sub">Server infrastructure, backend services, and technical consulting</div><ul><li>Designed, deployed, and maintained multiplayer server infrastructure and server-side configurations.</li><li>Developed and maintained custom security and anti-cheat solutions for server environments.</li><li>Implemented database management and backend integrations using Lua, SQL, and web technologies.</li><li>Investigated errors and abnormal application behavior through troubleshooting, debugging, and log analysis.</li><li>Managed permissions, infrastructure maintenance, performance optimization, and client technical support.</li></ul></div></article>
+  <article class="role"><div><div class="role-date">January 2024 – March 2024</div><div class="role-org">ALN Group of Companies</div></div><div><h3>IT Intern</h3><div class="role-sub">Internal IT and infrastructure support</div><ul><li>Assisted with Windows Server administration and infrastructure maintenance.</li><li>Monitored server and infrastructure operations to help identify technical issues.</li><li>Supported database administration, SharePoint management, and internal IT systems.</li><li>Performed end-user troubleshooting and maintained digital records with attention to data integrity and confidentiality.</li></ul></div></article>
+ </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+ <div class="section-head"><div><div class="section-index">04 / Technical toolkit</div><h2>Skills and technologies.</h2></div><p class="section-intro">A working toolkit built through professional experience, education, independent technical work, and training.</p></div>
+ <div class="skill-grid">
+  <div class="skill-group"><h3>IT operations</h3><div class="tags"><span class="tag">Production support</span><span class="tag">Incident management</span><span class="tag">Ticket management</span><span class="tag">Documentation</span><span class="tag">Application support</span></div></div>
+  <div class="skill-group"><h3>Systems and networking</h3><div class="tags"><span class="tag">Windows Server</span><span class="tag">Linux fundamentals</span><span class="tag">TCP/IP</span><span class="tag">DNS</span><span class="tag">DHCP</span><span class="tag">HTTP/HTTPS</span></div></div>
+  <div class="skill-group"><h3>Databases and development</h3><div class="tags"><span class="tag">MySQL</span><span class="tag">MariaDB</span><span class="tag">SQL</span><span class="tag">PHP</span><span class="tag">Lua</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">API integration</span></div></div>
+  <div class="skill-group"><h3>Cloud and infrastructure</h3><div class="tags"><span class="tag">Azure fundamentals</span><span class="tag">Server deployment</span><span class="tag">Infrastructure monitoring</span><span class="tag">Maintenance</span></div></div>
+  <div class="skill-group"><h3>Security fundamentals</h3><div class="tags"><span class="tag">Access control</span><span class="tag">Endpoint security</span><span class="tag">IOC fundamentals</span><span class="tag">Risk assessment</span><span class="tag">Incident response</span><span class="tag">Firewall / IDS / IPS concepts</span></div></div>
+  <div class="skill-group"><h3>Business support</h3><div class="tags"><span class="tag">Client coordination</span><span class="tag">Technical reporting</span><span class="tag">Process documentation</span><span class="tag">Troubleshooting</span><span class="tag">Team collaboration</span></div></div>
+ </div>
+</div></section>
+
+<section id="credentials"><div class="wrap">
+ <div class="section-head"><div><div class="section-index">05 / Credentials</div><h2>Certifications and learning.</h2></div><p class="section-intro">Selected certifications and training from Microsoft, Cisco Networking Academy, Skillsoft, and goFLUENT.</p></div>
+ <div class="credential-grid">
+  <div class="credential"><div class="credential-mark">✓</div><div><strong>Microsoft Certified: Azure Fundamentals</strong><span>AZ-900 · October 2026</span></div></div>
+  <div class="credential"><div class="credential-mark">✓</div><div><strong>English Proficiency Test — C2</strong><span>goFLUENT · August 2026</span></div></div>
+  <div class="credential"><div class="credential-mark">✓</div><div><strong>Cisco Networking Academy</strong><span>Networking, switching, routing, cybersecurity, and endpoint security training</span></div></div>
+  <div class="credential"><div class="credential-mark">✓</div><div><strong>CompTIA A+ Core 1 — Training</strong><span>Skillsoft · Hardware and display components</span></div></div>
+  <div class="credential"><div class="credential-mark">✓</div><div><strong>CISM — Professional Development</strong><span>Skillsoft modules in risk, governance, privacy, and incident response</span></div></div>
+  <div class="credential"><div class="credential-mark">✓</div><div><strong>CBROPS Coursework</strong><span>Threat actors, risk management, CVSS, access control, and data visibility</span></div></div>
+ </div>
+ <div class="note">Credential wording distinguishes completed certifications from coursework and professional-development modules.</div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+ <div class="section-head"><div><div class="section-index">06 / Work samples</div><h2>How I approach technical work.</h2></div><p class="section-intro">Demonstration deliverables that show the structure and care I bring to technical tasks.</p></div>
+ <div class="project-grid">
+  <article class="project"><h3>IT helpdesk and incident workflow</h3><p>A sample ticket workflow covering issue intake, priority, troubleshooting notes, escalation, status updates, and resolution records.</p><details><summary>View sample workflow details</summary><p>Intake → categorize → assign priority → investigate → document findings → escalate when needed → confirm resolution → close with a knowledge note.</p></details></article>
+  <article class="project"><h3>Server administration runbook</h3><p>A structured runbook format for routine server checks, maintenance records, access review, monitoring observations, and escalation paths.</p><details><summary>View sample runbook sections</summary><p>Purpose and scope · prerequisites · system inventory · routine checks · maintenance log · verification steps · escalation contacts and change history.</p></details></article>
+  <article class="project"><h3>Database operations checklist</h3><p>A sample checklist for database health reviews, backup verification, access considerations, and change documentation.</p><details><summary>View sample checklist items</summary><p>Confirm backup job status, review available storage, inspect service health, verify authorized access, record changes, and document exceptions for follow-up.</p></details></article>
+  <article class="project"><h3>Technical knowledge base</h3><p>A sample internal article format for repeatable troubleshooting instructions, prerequisites, step-by-step guidance, and verification.</p><details><summary>View sample article structure</summary><p>Issue summary · affected service · symptoms · prerequisites · diagnostic steps · resolution · validation · related articles and revision date.</p></details></article>
+ </div>
+ <div class="note">These are portfolio demonstrations, not claims of completed client projects. They can be replaced with sanitized, verifiable work samples. Confidential employer or client information should not be published.</div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+ <div class="contact-panel">
+  <div><div class="section-index">07 / Contact</div><h2>Need technical support for your business?</h2><p>Tell me about your team, systems, and the work you need help with. I’m open to part-time, full-time, and project-based remote engagements.</p><a class="btn" href="mailto:plovindino1@gmail.com?subject=Technical%20VA%20Opportunity">Email Paul</a></div>
+  <div class="contact-details">
+   <div class="contact-item"><small>Email</small><strong id="email-address">plovindino1@gmail.com</strong><br><button class="copy-btn" id="copy-email" type="button">Copy email address</button></div>
+   <div class="contact-item"><small>Location</small><strong>Philippines · Remote worldwide</strong></div>
+   <div class="contact-item"><small>Indicative rate</small><strong>$15–$20 USD per hour</strong></div>
+   <div class="contact-item"><small>Engagement</small><strong>Part-time · Full-time · Project-based</strong></div>
+  </div>
+ </div>
+</div></section>
+</main>
+<footer class="wrap"><span>© <span id="year"></span> Paul Benedict Lovindino</span><span>Technical Virtual Assistant · IT Operations</span></footer>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const menuButton = document.getElementById("menu-toggle");
+const nav = document.getElementById("site-nav");
+menuButton.addEventListener("click", () => {
+  const isOpen = nav.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+  menuButton.textContent = isOpen ? "Close" : "Menu";
+});
+nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+  nav.classList.remove("open");
+  menuButton.setAttribute("aria-expanded", "false");
+  menuButton.textContent = "Menu";
+}));
+
+const dashboardViews = {
+ overview: `<div class="dash-summary"><div class="dash-metric"><strong>08</strong><span>Open tickets</span></div><div class="dash-metric"><strong>02</strong><span>Awaiting review</span></div><div class="dash-metric"><strong>04</strong><span>Systems monitored</span></div></div><div class="dash-row"><span>Access request · INC-1048</span><span>Assigned</span></div><div class="dash-row"><span>Application alert · INC-1047</span><span>Under review</span></div><div class="dash-row"><span>Database backup check</span><span class="status">Completed</span></div>`,
+ incidents: `<div class="dash-row"><span>INC-1048 · Access request</span><span>Assigned</span></div><div class="dash-row"><span>INC-1047 · Application alert</span><span>Under review</span></div><div class="dash-row"><span>INC-1046 · Login issue</span><span class="status">Resolved</span></div><div class="dash-row"><span>INC-1045 · Email configuration</span><span class="status">Closed</span></div><div class="dash-row"><span>INC-1044 · VPN connectivity</span><span>Pending user</span></div>`,
+ systems: `<div class="dash-row"><span>Application server</span><span class="status">Operational</span></div><div class="dash-row"><span>Database service</span><span class="status">Operational</span></div><div class="dash-row"><span>File services</span><span class="status">Operational</span></div><div class="dash-row"><span>Network gateway</span><span class="status">Operational</span></div><div class="dash-foot">Sample status values for demonstration only.</div>`
+};
+document.querySelectorAll(".dash-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".dash-tab").forEach(item => item.setAttribute("aria-selected", "false"));
+    tab.setAttribute("aria-selected", "true");
+    document.getElementById("dash-content").innerHTML = dashboardViews[tab.dataset.view];
+  });
+});
+document.getElementById("copy-email").addEventListener("click", async () => {
+  const button = document.getElementById("copy-email");
+  try {
+    await navigator.clipboard.writeText("plovindino1@gmail.com");
+    button.textContent = "Email copied";
+  } catch {
+    button.textContent = "Email: plovindino1@gmail.com";
+  }
+  window.setTimeout(() => button.textContent = "Copy email address", 1800);
+});
+</script>
+</body>
+</html>
